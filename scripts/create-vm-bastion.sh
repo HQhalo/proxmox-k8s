@@ -24,7 +24,7 @@ DF_VM_INTERNAL_GW="172.16.0.1"
 
 DF_VM_USERNAME="ubuntu"
 DF_VM_STORAGE=""
-DF_SSH_PUBLIC_KEY="$HOME/proxmox-k8s/ssh-keys"
+DF_SSH_PUBLIC_KEY="$HOME/proxmox-k8s/ssh-keys/id_rsa.pub"
 
 ISO_PATH="/var/lib/vz/template/iso"
 SCRIPT_TMP_PATH="/tmp/proxmox-create-vm"
