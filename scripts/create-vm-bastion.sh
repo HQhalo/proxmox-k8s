@@ -16,7 +16,7 @@ DF_VM_DISK_SIZE="8G"
 DF_VM_BRIDGE="vmbr0"
 DF_VM_USERNAME="ubuntu"
 DF_VM_STORAGE=""
-DF_SSH_PUBLIC_KEY="$HOME/.ssh/id_rsa.pub"
+DF_SSH_PUBLIC_KEY="$HOME/proxmox-k8s/ssh-keys"
 
 ISO_PATH="/var/lib/vz/template/iso"
 SCRIPT_TMP_PATH="/tmp/proxmox-create-vm"
@@ -268,4 +268,4 @@ echo "Username:   $VM_USERNAME"
 echo "=========================================="
 
 echo "Cloud-init status:"
-qm cloudinit status "$VM_ID" || true
+qm config "$VM_ID" || true
