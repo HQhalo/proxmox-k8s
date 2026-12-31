@@ -8,6 +8,16 @@ variable "proxmox_pve_node_address" {
   default = "192.168.122.157"
 }
 
+variable "proxmox_pve_username" {
+  type = string
+  default = "root@pam"
+}
+
+variable "proxmox_pve_password" {
+  type = string
+  default = ""
+}
+
 variable "proxmox_pve_api_token" {
   type = string
   default = "terraform-prov@pve!mytoken=abc123"
