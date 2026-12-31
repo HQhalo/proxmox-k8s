@@ -13,7 +13,15 @@ DF_VM_NAME="bastion"
 DF_VM_CORES="2"
 DF_VM_MEMORY="2048"
 DF_VM_DISK_SIZE="8G"
-DF_VM_BRIDGE="vmbr0"
+
+DF_VM_LAN_BRIDGE="vmbr0"
+DF_VM_LAN_IP="192.168.122.100/24"
+DF_VM_LAN_GW="192.168.122.1"
+
+DF_VM_INTERNAL_BRIDGE="vmbr1"
+DF_VM_INTERNAL_IP="172.16.0.2/16"
+DF_VM_INTERNAL_GW="172.16.0.1"
+
 DF_VM_USERNAME="ubuntu"
 DF_VM_STORAGE=""
 DF_SSH_PUBLIC_KEY="$HOME/proxmox-k8s/ssh-keys"
@@ -69,8 +77,23 @@ VM_MEMORY="${VM_MEMORY:-$DF_VM_MEMORY}"
 read -rp "Disk size [${DF_VM_DISK_SIZE}]: " VM_DISK_SIZE
 VM_DISK_SIZE="${VM_DISK_SIZE:-$DF_VM_DISK_SIZE}"
 
-read -rp "Network bridge [${DF_VM_BRIDGE}]: " VM_BRIDGE
-VM_BRIDGE="${VM_BRIDGE:-$DF_VM_BRIDGE}"
+read -rp "LAN Network bridge [${DF_VM_LAN_BRIDGE}]: " VM_LAN_BRIDGE
+VM_LAN_BRIDGE="${VM_LAN_BRIDGE:-$DF_VM_LAN_BRIDGE}"
+
+read -rp "LAN IP address [${DF_VM_LAN_IP}]: " VM_LAN_IP
+VM_LAN_IP="${VM_LAN_IP:-$DF_VM_LAN_IP}"
+
+read -rp "LAN Gateway [${DF_VM_LAN_GW}]: " VM_LAN_GW
+VM_LAN_GW="${VM_LAN_GW:-$DF_VM_LAN_GW}"
+
+read -rp "Internal Network bridge [${DF_VM_INTERNAL_BRIDGE}]: " VM_INTERNAL_BRIDGE
+VM_INTERNAL_BRIDGE="${VM_INTERNAL_BRIDGE:-$DF_VM_INTERNAL_BRIDGE}"
+
+read -rp "Internal IP address [${DF_VM_INTERNAL_IP}]: " VM_INTERNAL_IP
+VM_INTERNAL_IP="${VM_INTERNAL_IP:-$DF_VM_INTERNAL_IP}"
+
+read -rp "Internal Gateway [${DF_VM_INTERNAL_GW}]: " VM_INTERNAL_GW
+VM_INTERNAL_GW="${VM_INTERNAL_GW:-$DF_VM_INTERNAL_GW}"
 
 read -rp "Cloud-init username [${DF_VM_USERNAME}]: " VM_USERNAME
 VM_USERNAME="${VM_USERNAME:-$DF_VM_USERNAME}"
@@ -206,7 +229,6 @@ qm create "$VM_ID" \
     --memory "$VM_MEMORY" \
     --cores "$VM_CORES" \
     --cpu host \
-    --net0 "virtio,bridge=${VM_BRIDGE}" \
     --ostype l26 \
     --onboot 1
 
@@ -234,8 +256,8 @@ qm set "$VM_ID" \
     --agent enabled=1,fstrim_cloned_disks=1 \
     --ciuser "$VM_USERNAME" \
     --sshkeys "$SSH_PUBLIC_KEY" \
-    --ipconfig0 ip=dhcp
-
+    --net0 virtio,bridge=$VM_LAN_BRIDGE --ipconfig0 ip=$VM_LAN_IP,gw=$VM_LAN_GW \
+    --net1 virtio,bridge=$VM_INTERNAL_BRIDGE --ipconfig1 ip=$VM_INTERNAL_IP,gw=$VM_INTERNAL_GW
 # ==========================================
 # Resize disk
 # ==========================================
@@ -263,6 +285,10 @@ echo "CPU:        $VM_CORES cores"
 echo "Memory:     $VM_MEMORY MB"
 echo "Disk:       $VM_DISK_SIZE"
 echo "Storage:    $VM_STORAGE"
+echo "LAN IP:     $VM_LAN_IP"
+echo "LAN Gateway: $VM_LAN_GW"
+echo "Internal IP: $VM_INTERNAL_IP"
+echo "Internal Gateway: $VM_INTERNAL_GW"
 echo "Bridge:     $VM_BRIDGE"
 echo "Username:   $VM_USERNAME"
 echo "=========================================="
