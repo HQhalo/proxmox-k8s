@@ -60,7 +60,7 @@ resource "proxmox_virtual_environment_vm" "controller" {
     datastore_id = "local"
     ip_config {
       ipv4 {
-        address = "${local.controller_nodes[count.index].address}/24"
+        address = "${local.controller_nodes[count.index].address}/16"
         gateway = var.cluster_node_network_gateway
       }
     }
@@ -124,7 +124,7 @@ resource "proxmox_virtual_environment_vm" "worker" {
     datastore_id = "local"
     ip_config {
       ipv4 {
-        address = "${local.worker_nodes[count.index].address}/24"
+        address = "${local.worker_nodes[count.index].address}/16"
         gateway = var.cluster_node_network_gateway
       }
     }
