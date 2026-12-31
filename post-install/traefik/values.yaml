@@ -15,4 +15,4 @@ service:
   spec:
     type: LoadBalancer
   annotations:
-    io.cilium/lb-ipam-ips: "172.16.0.50"
+    io.cilium/lb-ipam-ips: "172.16.1.101"
