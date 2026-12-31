@@ -27,7 +27,7 @@ resource "proxmox_virtual_environment_container" "technitium" {
     ip_config {
       ipv4 {
         address = var.techitium_ip
-        gateway = var.gateway
+        gateway = var.k8s_network_gateway
       }
     }
 
