@@ -22,7 +22,7 @@ resource "proxmox_virtual_environment_container" "technitium" {
   }
 
   initialization {
-    hostname = "technitiumdns"
+    hostname = "technitiumdns-${var.techitium_ip}"
 
     ip_config {
       ipv4 {

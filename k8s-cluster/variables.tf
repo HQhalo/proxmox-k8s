@@ -68,7 +68,7 @@ variable "cluster_node_network_gateway" {
 variable "cluster_nameserver_ip" {
   description = "The IP address of the DNS server for the cluster"
   type        = string
-  default     = "1.1.1.1"
+  default     = "172.16.0.153"
 }  
 
 variable "cluster_node_network" {
