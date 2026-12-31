@@ -10,7 +10,7 @@ configs:
     reposerver.disable.tls: true
     dexserver.disable.tls: true
 certificate:
-  enabled: true
+  enabled: false
 
 server:
   ingress:
