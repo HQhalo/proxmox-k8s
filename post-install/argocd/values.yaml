@@ -12,6 +12,11 @@ configs:
 certificate:
   enabled: false
 
+repoServer:
+  extraArgs:
+    - --disable-tls
+    - --client-ca-path=
+
 server:
   ingress:
     enabled: true
