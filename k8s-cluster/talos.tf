@@ -55,11 +55,6 @@ locals {
     }),
     yamlencode({
       apiVersion = "v1alpha1"
-      kind       = "KubeProxyConfig"
-      enabled    = false
-    }),
-    yamlencode({
-      apiVersion = "v1alpha1"
       kind       = "KubeFlannelCNIConfig"
       "$patch"   = "delete"
     }),
@@ -89,6 +84,11 @@ data "talos_machine_configuration" "controller" {
     [yamlencode(local.common_machine_config)],
     local.common_config_patches,
     [
+      yamlencode({
+        apiVersion = "v1alpha1"
+        kind       = "KubeProxyConfig"
+        enabled    = false
+      }),
       yamlencode({
         machine = {
           network = {
