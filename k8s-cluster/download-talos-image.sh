@@ -12,6 +12,7 @@ function download_talos_image() {
   mkdir -p "$workdir"
 
   echo "Downloading Talos image version ${TALOS_VERSION}..."
+  echo "https://factory.talos.dev/image/${SCHEMATIC_ID}/v${TALOS_VERSION}/nocloud-amd64.raw.xz"
   curl -fL \
     "https://factory.talos.dev/image/${SCHEMATIC_ID}/v${TALOS_VERSION}/nocloud-amd64.raw.xz" \
     -o "$workdir/nocloud-amd64.raw.xz"
