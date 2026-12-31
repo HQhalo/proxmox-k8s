@@ -132,7 +132,7 @@ read -rp "SSH public key path [${DF_SSH_PUBLIC_KEY}]: " SSH_PUBLIC_KEY
 SSH_PUBLIC_KEY="${SSH_PUBLIC_KEY:-$DF_SSH_PUBLIC_KEY}"
 
 if [[ ! -f "$SSH_PUBLIC_KEY" ]]; then
-    echo "SSH public key not found: $SSH_PUBLIC_KEY"
+    echo "ERROR: SSH public key not found: $SSH_PUBLIC_KEY"
     exit 1
 fi
 
