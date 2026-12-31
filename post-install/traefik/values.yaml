@@ -1,0 +1,18 @@
+providers:
+  kubernetesIngress:
+    enabled: true
+    ingressClass: traefik
+  kubernetesGateway:
+    enabled: false
+
+ingressClass:
+  enabled: true
+  isDefaultClass: false
+  name: traefik
+
+service:
+  enabled: true
+  spec:
+    type: LoadBalancer
+  annotations:
+    io.cilium/lb-ipam-ips: "172.16.0.50"

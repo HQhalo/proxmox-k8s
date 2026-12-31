@@ -1,0 +1,20 @@
+
+sources:
+  - service
+  - ingress
+
+
+policy: sync
+
+
+provider:
+  name: rfc2136
+
+extraArgs:
+  - --rfc2136-host=172.16.0.153
+  - --rfc2136-port=53
+  - --rfc2136-zone=homelab.services
+  - --rfc2136-tsig-secret-alg=hmac-sha256
+  - --rfc2136-tsig-secret=abc123
+  - --rfc2136-tsig-keyname=external-dns
+  - --rfc2136-tsig-axfr

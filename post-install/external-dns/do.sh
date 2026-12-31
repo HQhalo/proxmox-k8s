@@ -1,0 +1,6 @@
+helm repo add external-dns https://kubernetes-sigs.github.io/external-dns
+helm repo update
+
+helm upgrade --install external-dns external-dns/external-dns \
+  --namespace kube-system \
+  -f values.yaml
