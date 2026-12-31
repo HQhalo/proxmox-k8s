@@ -164,11 +164,11 @@ echo "Verifying SHA256..."
 
 EXPECTED_SHA256=$(
     curl -fsSL "${IMAGE_DIR}/SHA256SUMS" |
-    awk -v f="$IMAGE_NAME" '$2 == f {print $1}'
+    awk -v f="$IMAGE_NAME" '$2 == f || $2 == "*" f {print $1}'
 )
 
 if [[ -z "$EXPECTED_SHA256" ]]; then
-    echo "SHA256 checksum not found"
+    echo "Error: SHA256 checksum not found"
     exit 1
 fi
 
