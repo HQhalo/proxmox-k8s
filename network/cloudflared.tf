@@ -30,13 +30,6 @@ resource "proxmox_virtual_environment_container" "cloudflared" {
 
     ip_config {
       ipv4 {
-        address = var.cloudflared_ip
-        gateway = var.gateway
-      }
-    }
-
-    ip_config {
-      ipv4 {
         address = var.k8s_network_cloudflared_ip
         gateway = var.k8s_network_gateway
       }
@@ -45,11 +38,6 @@ resource "proxmox_virtual_environment_container" "cloudflared" {
     user_account {
       keys = [base64decode(var.ssh_public_keys)]
     }
-  }
-
-  network_interface {
-    name   = "eth0"
-    bridge = "vmbr0"
   }
 
   network_interface {
