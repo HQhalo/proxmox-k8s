@@ -11,21 +11,9 @@ locals {
       address = cidrhost(var.cluster_node_network, var.cluster_node_network_first_worker_hostnum + i)
     }
   ]
+  kube_prism_port = 7445
   common_machine_config = {
     machine = {
-      network = {
-        nameservers= [var.cluster_nameserver_ip]
-      }
-      features = {
-        kubePrism = {
-          enabled = true
-          port    = 7445
-        }
-        hostDNS = {
-          enabled              = true
-          forwardKubeDNSToHost = true
-        }
-      }
       kernel = {
         modules = [
           {
@@ -40,30 +28,48 @@ locals {
         ]
       }
     }
-    cluster = {
-     
-      discovery = {
-        enabled = false
-        registries = {
-          kubernetes = {
-            disabled = true
-          }
-          service = {
-            disabled = true
-          }
-        }
-      }
-      network = {
-        cni = {
-          name = "none"
-        }
-        dnsDomain = "${var.cluster_name}.local"
-      }
-      proxy = {
-        disabled = true
-      }
-    }
   }
+  common_config_patches = [
+    yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "ResolverConfig"
+      nameservers = [
+        {
+          address = var.cluster_nameserver_ip
+        },
+      ]
+      hostDNS = {
+        enabled              = true
+        forwardKubeDNSToHost = true
+      }
+    }),
+    yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "KubeNetworkConfig"
+      dnsDomain  = "${var.cluster_name}.local"
+    }),
+    yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "KubePrismConfig"
+      port       = local.kube_prism_port
+    }),
+    yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "KubeProxyConfig"
+      enabled    = false
+    }),
+    yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "KubeFlannelCNIConfig"
+      "$patch"   = "delete"
+    }),
+    yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "DiscoveryServiceConfig"
+      name       = "default"
+      "$patch"   = "delete"
+    }),
+  ]
 }
 
 resource "talos_machine_secrets" "talos" {
@@ -79,36 +85,39 @@ data "talos_machine_configuration" "controller" {
   kubernetes_version = var.kubernetes_version
   examples           = false
   docs               = false
-  config_patches = [
-    yamlencode(local.common_machine_config),
-    yamlencode({
-      machine = {
-        network = {
-          interfaces = [
-            {
-              interface = "eth0"
-              vip = {
-                ip = var.cluster_vip
+  config_patches = concat(
+    [yamlencode(local.common_machine_config)],
+    local.common_config_patches,
+    [
+      yamlencode({
+        machine = {
+          network = {
+            interfaces = [
+              {
+                interface = "eth0"
+                vip = {
+                  ip = var.cluster_vip
+                }
               }
-            }
-          ]
-        }
-      }
-    }),
-    yamlencode({
-      cluster = {
-        inlineManifests = [
-          {
-            name = "cilium"
-            contents = join("---\n", [
-              data.helm_template.cilium.manifest,
-              "# Source cilium.tf\n${local.cilium_external_lb_manifest}",
-            ])
+            ]
           },
-        ],
-      },
-    }),
-  ]
+        }
+      }),
+      yamlencode({
+        cluster = {
+          inlineManifests = [
+            {
+              name = "cilium"
+              contents = join("---\n", [
+                data.helm_template.cilium.manifest,
+                "# Source cilium.tf\n${local.cilium_external_lb_manifest}",
+              ])
+            },
+          ],
+        },
+      }),
+    ],
+  )
 }
 
 data "talos_machine_configuration" "worker" {
@@ -120,9 +129,10 @@ data "talos_machine_configuration" "worker" {
   kubernetes_version = var.kubernetes_version
   examples           = false
   docs               = false
-  config_patches = [
-    yamlencode(local.common_machine_config),
-  ]
+  config_patches = concat(
+    [yamlencode(local.common_machine_config)],
+    local.common_config_patches,
+  )
 }
 
 data "talos_client_configuration" "talos" {
@@ -148,11 +158,10 @@ resource "talos_machine_configuration_apply" "controller" {
   node                        = local.controller_nodes[count.index].address
   config_patches = [
     yamlencode({
-      machine = {
-        network = {
-          hostname = local.controller_nodes[count.index].name
-        }
-      }
+      apiVersion = "v1alpha1"
+      kind       = "HostnameConfig"
+      hostname   = local.controller_nodes[count.index].name
+      auto       = "off"
     }),
   ]
   depends_on = [
@@ -168,11 +177,10 @@ resource "talos_machine_configuration_apply" "worker" {
   node                        = local.worker_nodes[count.index].address
   config_patches = [
     yamlencode({
-      machine = {
-        network = {
-          hostname = local.worker_nodes[count.index].name
-        }
-      }
+      apiVersion = "v1alpha1"
+      kind       = "HostnameConfig"
+      hostname   = local.worker_nodes[count.index].name
+      auto       = "off"
     }),
   ]
   depends_on = [

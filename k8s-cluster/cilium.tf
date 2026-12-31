@@ -75,7 +75,7 @@ data "helm_template" "cilium" {
     },
     {
       name  = "k8sServicePort"
-      value = local.common_machine_config.machine.features.kubePrism.port
+      value = local.kube_prism_port
     },
     {
       name  = "kubeProxyReplacement"

@@ -68,37 +68,37 @@ variable "cluster_node_network_gateway" {
 variable "cluster_nameserver_ip" {
   description = "The IP address of the DNS server for the cluster"
   type        = string
-  default     = "172.16.0.153"
+  default     = "1.1.1.1"
 }  
 
 variable "cluster_node_network" {
   description = "The IP network of the cluster nodes"
   type        = string
-  default     = "172.16.1.0/16"
+  default     = "172.16.0.0/16"
 }
 
 variable "cluster_node_network_first_controller_hostnum" {
   description = "The hostnum of the first controller host"
   type        = number
-  default     = 10
+  default     = 266
 }
 
 variable "cluster_node_network_first_worker_hostnum" {
   description = "The hostnum of the first worker host"
   type        = number
-  default     = 20
+  default     = 276
 }
 
 variable "cluster_node_network_load_balancer_first_hostnum" {
   description = "The hostnum of the first load balancer host"
   type        = number
-  default     = 100
+  default     = 356
 }
 
 variable "cluster_node_network_load_balancer_last_hostnum" {
   description = "The hostnum of the last load balancer host"
   type        = number
-  default     = 200
+  default     = 456
 }
 
 variable "ingress_domain" {
