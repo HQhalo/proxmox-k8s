@@ -82,6 +82,14 @@ data "helm_template" "cilium" {
       value = "true"
     },
     {
+      name  = "gatewayAPI.enabled"
+      value = "true"
+    },
+    {
+      name  = "gatewayAPI.installCRDs"
+      value = "true"
+    },
+    {
       name  = "l2announcements.enabled"
       value = "true"
     },
