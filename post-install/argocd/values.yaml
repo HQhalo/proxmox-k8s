@@ -21,4 +21,10 @@ server:
   ingress:
     enabled: true
     ingressClassName: traefik
-    tls: false
+    annotations:
+            cert-manager.io/cluster-issuer: my-ca-issuer
+    tls: true
+    extraTls:
+      - hosts:
+        - argocd.homelab.services
+        secretName: argocd-tls
